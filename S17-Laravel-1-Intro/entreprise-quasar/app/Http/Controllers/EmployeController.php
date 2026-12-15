@@ -47,4 +47,15 @@ class EmployeController extends Controller
     {
         return "Employé $id";
     }
+
+    public function index() 
+    {
+        $title = "Liste des employés";
+        $entreprise = "Pierrantreprise";
+        $employes = $this->employes;
+        $admin = true;
+        $age = 16;
+        $tentative = 5;
+        return view("employes.index", compact('title', 'employes', "entreprise", "admin", "age", "tentative"));
+    }
 }

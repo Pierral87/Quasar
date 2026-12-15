@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\EmployeController;
+use App\Http\Controllers\ServiceController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -8,7 +9,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
-});
+})->name("home");
 
 Route::get('/bonjour', function() {
     return "Bonjour tout le monde";
@@ -65,5 +66,10 @@ Route::get("/entreprise", function() {
 })->name("entreprise");
 
 Route::get('/accueil', [EmployeController::class, "accueil"]);
-Route::get("/employes", [EmployeController::class, "liste"]);
+
+// Route::get("/employes", [EmployeController::class, "liste"]);
+Route::get("/employes", [EmployeController::class, "index"])->name("employes.index");
 Route::get("/employe/{id}", [EmployeController::class, "fiche"]);
+
+Route::get('/services', [ServiceController::class, "index"])->name("services.index");
+Route::get('/services/{id}', [ServiceController::class, "show"])->name("services.show");
