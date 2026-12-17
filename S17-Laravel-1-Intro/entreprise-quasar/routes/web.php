@@ -70,6 +70,10 @@ Route::get('/accueil', [EmployeController::class, "accueil"]);
 // Route::get("/employes", [EmployeController::class, "liste"]);
 Route::get("/employes", [EmployeController::class, "index"])->name("employes.index");
 Route::get("/employe/{id}", [EmployeController::class, "fiche"]);
+Route::get("/exoblade", [EmployeController::class, "exoblade"])->name("employes.exoblade");
+
+Route::get("/indexDB", [EmployeController::class, "indexDB"])->name("employes.indexDB");
+
 
 Route::get('/services', [ServiceController::class, "index"])->name("services.index");
 Route::get('/services/{id}', [ServiceController::class, "show"])->name("services.show");
