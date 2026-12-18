@@ -68,12 +68,30 @@ Route::get("/entreprise", function() {
 Route::get('/accueil', [EmployeController::class, "accueil"]);
 
 // Route::get("/employes", [EmployeController::class, "liste"]);
-Route::get("/employes", [EmployeController::class, "index"])->name("employes.index");
-Route::get("/employe/{id}", [EmployeController::class, "fiche"]);
-Route::get("/exoblade", [EmployeController::class, "exoblade"])->name("employes.exoblade");
+// Route::get("/employes", [EmployeController::class, "index"])->name("employes.index");
+// Route::get("/employes/create", [EmployeController::class, "create"])->name("employes.create");
+// Route::post("/employes", [EmployeController::class, "store"])->name("employes.store");
+// Route::get("/employes/{employe}", [EmployeController::class, "show"])->name("employes.show");
+// Route::get('/employes/{employe}/edit', [EmployeController::class, "edit"])->name("employes.edit");
+// Route::put('/employes/{employe}', [EmployeController::class, "update"])->name("employes.update");
+// Route::delete('/employes/{employe}', [EmployeController::class, "destroy"])->name("employes.destroy");
 
-Route::get("/indexDB", [EmployeController::class, "indexDB"])->name("employes.indexDB");
+Route::resource('employes', EmployeController::class);
 
 
+
+
+
+
+// Route::get("/exoblade", [EmployeController::class, "exoblade"])->name("employes.exoblade");
+// Route::get("/indexDB", [EmployeController::class, "indexDB"])->name("employes.indexDB");
+// Route::get("/requete", [EmployeController::class, "requete"])->name("employes.requete");
+
+
+
+// ----------------------------------------
 Route::get('/services', [ServiceController::class, "index"])->name("services.index");
+Route::get('/services/direction', [ServiceController::class, "direction"])->name("services.direction");
+Route::get('/services/responsables', [ServiceController::class, "responsables"])->name("services.responsables");
+Route::get('/services/count', [ServiceController::class, "servicesCount"])->name("services.count");
 Route::get('/services/{id}', [ServiceController::class, "show"])->name("services.show");

@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             EmployeSeeder::class,
+            ServiceSeeder::class,
             // ProductSeeder::class,
             // TaskSeeder::class,
         ]);
